@@ -44,3 +44,8 @@ Use the following options with the Clawk Standalone CLI Monitor:
 node monitorCLI.js --address 0xB343f140a4426dc4eb40C2aFCe777D0509e4dCC0 --dcrID 1700559 --simID 1925367 \
 --ABIFileName PiggyBank.json --contract PiggyBank
 ```
+
+
+### Screenshot of the tool web interface (client)
+
+![HighGuard Screenshot](https://raw.githubusercontent.com/mojtaba-eshghie/CLawK/main/client/public/Screenshot%202023-06-21%20at%2016.32.03.png)
