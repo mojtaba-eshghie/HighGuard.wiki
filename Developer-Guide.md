@@ -6,8 +6,8 @@ Provided that the business logic of the smart contract is captured in a DCR Grap
 
 ## Writing New Exploits
 
+## Creating Runners
+
 ## Distributed Logging
 
 ## Cloning Blockchains
-
-## Creating New Loggers
