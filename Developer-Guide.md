@@ -4,9 +4,9 @@ Provided that the business logic of the smart contract is captured in a DCR Grap
 - Monitor for malicious transactions (post-deployment)
 
 
-## Writing New Exploits
+## Adding New Exploits
 
-## Creating Runners
+## Adding Runners
 
 ## Distributed Logging
 
