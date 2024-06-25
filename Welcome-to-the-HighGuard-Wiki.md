@@ -1,5 +1,3 @@
-# Welcome to the HighGuard Wiki
-
 HighGuard is a powerful runtime monitoring tool designed to detect business logic flaws in smart contracts. By leveraging DCR (Dynamic Condition Response) graphs, HighGuard provides an efficient way to monitor and verify the execution of smart contracts against their intended business logic. This wiki provides all the necessary documentation, guides, and resources to help you get started with HighGuard.
 
 ## Overview
