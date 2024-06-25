@@ -16,7 +16,7 @@ Go to the following address in your browser (or alternatives that were used if p
 
 Fill the forms inputs from top to down for it to work properly.
 
-### Using Clawk Standalone CLI Monitor
+### Using HighGuard Standalone CLI Monitor
 
 Run the following CLI command using the options in the table below:
 
@@ -24,7 +24,7 @@ Run the following CLI command using the options in the table below:
 node server/monitor/monitorCLI.js
 ```
 
-Use the following options with the Clawk Standalone CLI Monitor:
+Use the following options with the HighGuard Standalone CLI Monitor:
 
 | Option          | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Required |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
@@ -48,4 +48,4 @@ node monitorCLI.js --address 0xB343f140a4426dc4eb40C2aFCe777D0509e4dCC0 --dcrID 
 
 ### Screenshot of the tool web interface (client)
 
-![HighGuard Screenshot](https://raw.githubusercontent.com/mojtaba-eshghie/CLawK/main/client/public/Screenshot%202023-06-21%20at%2016.32.03.png)
+![HighGuard Screenshot](https://raw.githubusercontent.com/mojtaba-eshghie/HighGuard/main/client/public/Screenshot%202023-06-21%20at%2016.32.03.png)
