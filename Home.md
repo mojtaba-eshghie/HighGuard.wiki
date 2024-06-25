@@ -4,7 +4,7 @@ HighGuard is a powerful runtime monitoring tool designed to detect business logi
 
 HighGuard addresses the challenge of detecting transactions that potentially violate business logic specifications of smart contracts. Unlike traditional tools that focus on well-known vulnerabilities, HighGuard uses formal DCR graph models to ensure smart contracts adhere to their intended behavior, even in complex and cross-chain environments.
 
-### Key Features
+### Main Features
 
 - **Runtime Monitoring:** HighGuard observes smart contract transactions in real-time to detect deviations from specified business logic.
 - **Cross/Multi-Chain Capability:** It is the first tool to operate in a cross-chain environment, detecting violations across different blockchain platforms.
