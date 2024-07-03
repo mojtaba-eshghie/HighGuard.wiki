@@ -365,3 +365,138 @@ watcher.on('error', (error) => {
 watcher.startWatching();
 ```
 
+
+## OS Process Library
+Source code: [lib/os/process](https://github.com/mojtaba-eshghie/HighGuard/blob/main/lib/os/process.js)
+
+The OS Process Library provides functions for managing system processes, including terminating processes by name or PID, and introducing delays in execution.
+
+### terminateProcessesByName
+
+Terminates all running instances of a process by its name.
+
+- **Parameters**:
+  - `processName` (string): The name of the process to terminate.
+- **Returns**:
+  - `Promise`: Resolves when the processes are terminated.
+
+**Warning**: This operation is dangerous as it will kill all processes on the platform with the same name. Be cautious when using it to terminate processes in a running test environment.
+
+**Example Usage**:
+```javascript
+const { terminateProcessesByName } = require('@lib/os/process');
+
+terminateProcessesByName('node')
+  .then(output => console.log(output))
+  .catch(error => console.error(error));
+```
+
+### terminateProcessByPid
+
+Terminates a process by its PID.
+
+- **Parameters**:
+  - `pid` (number): The PID of the process to terminate.
+- **Returns**:
+  - `Promise`: Resolves when the process is terminated.
+
+**Example Usage**:
+```javascript
+const { terminateProcessByPid } = require('@lib/os/process');
+
+terminateProcessByPid(12345)
+  .then(output => console.log(output))
+  .catch(error => console.error(error));
+```
+
+### sleep
+
+Introduces a delay in execution for a specified amount of milliseconds.
+
+- **Parameters**:
+  - `ms` (number): The number of milliseconds to sleep.
+- **Returns**:
+  - `Promise`: Resolves after the specified delay.
+
+**Example Usage**:
+```javascript
+const { sleep } = require('@lib/os/process');
+
+async function example() {
+  console.log('Start');
+  await sleep(2000);
+  console.log('End');
+}
+
+example();
+```
+
+## OS Network Library
+Source code: [lib/os/network](https://github.com/mojtaba-eshghie/HighGuard/blob/main/lib/os/network.js)
+
+The OS Network Library provides functionality for network-related operations, such as finding free ports.
+
+### findFreePorts
+
+Searches for a specified number of free ports starting from a given port.
+
+- **Parameters**:
+  - `startPort` (number): The port number to start the search from.
+  - `count` (number): The number of ports to check for availability.
+  - `callback` (function): Callback function to be invoked once all ports are checked. It receives an array of free ports as its argument.
+
+**Example Usage**:
+```javascript
+const { findFreePorts } = require('@lib/os/network');
+
+findFreePorts(3000, 5, (freePorts) => {
+  console.log('Free ports:', freePorts);
+});
+```
+
+## Web3 Storage Library
+Source code: [lib/web3/storage](https://github.com/mojtaba-eshghie/HighGuard/blob/main/lib/web3/storage.js)
+
+The Web3 Storage Library provides functions for interacting with smart contract storage and decoding transaction data using Web3.
+
+### getFunctionNameParams
+
+Decodes and logs the function name and parameters from a transaction event.
+
+- **Parameters**:
+  - `event` (Object): The transaction event object.
+  - `jsonInterface` (String): The JSON interface (ABI) of the contract.
+
+**Example Usage**:
+```javascript
+const { getFunctionNameParams } = require('@lib/web3/storage');
+
+const event = { transactionHash: '0x...' }; // Replace with actual transaction hash
+const jsonInterface = '[...]'; // Replace with actual contract ABI
+
+getFunctionNameParams(event, jsonInterface);
+```
+
+### getContractStorageVariableValue
+
+Fetches the value of a specified storage variable from a contract.
+
+- **Parameters**:
+  - `contract` (String): The name of the contract.
+  - `contractAddress` (String): The address of the contract.
+  - `variableIdentifier` (String): The identifier of the storage variable.
+- **Returns**:
+  - `Promise<String>`: A promise that resolves to the value of the storage variable.
+
+**Example Usage**:
+```javascript
+const { getContractStorageVariableValue } = require('@lib/web3/storage');
+
+const contract = 'MyContract';
+const contractAddress = '0x...'; // Replace with actual contract address
+const variableIdentifier = 'myVariable';
+
+getContractStorageVariableValue(contract, contractAddress, variableIdentifier)
+  .then(value => console.log('Variable value:', value))
+  .catch(error => console.error(error));
+```
