@@ -1,0 +1,179 @@
+## Configuration Library
+
+Source code: [lib/config](https://github.com/mojtaba-eshghie/HighGuard/blob/main/lib/config/index.js)
+
+The Configuration Library provides functions to read and process configuration files for CI and smart contract models. These configurations are stored in YAML format and can be accessed using specific functions within the library.
+
+#### readCIConfig
+
+Reads the CI configuration from a specified config filename or from the default `config.yml`.
+
+- **Parameters**:
+  - `configFileName` (string, optional): The filename of the configuration file. Default is 'config.yml'.
+- **Returns**:
+  - `Object`: The CI configuration.
+
+**Example Usage**:
+```javascript
+const { readCIConfig } = require('@lib/config');
+
+// Reading the default config file
+const config = readCIConfig();
+
+// Reading a specific config file
+const customConfig = readCIConfig('custom_config.yml');
+```
+
+#### readCIConfigWithPath
+
+Reads the CI configuration from a specified file path.
+
+- **Parameters**:
+  - `configFilePath` (string): The file path of the configuration file.
+- **Returns**:
+  - `Object`: The CI configuration.
+
+**Example Usage**:
+```javascript
+const { readCIConfigWithPath } = require('@lib/config');
+
+// Reading a config file from a specific path
+const config = readCIConfigWithPath('../configs/config.yml');
+```
+
+#### readModelFunctionsParams
+
+Reads the configuration for a given contract and model ID, returning parameter information and their translation to DCR activities and identifier(s).
+
+- **Parameters**:
+  - `contractName` (string): The name of the contract.
+  - `modelId` (string): The ID of the model.
+  - `configFile` (string, optional): The filename of the configuration file.
+- **Returns**:
+  - `Object`: An object containing parameter information and their translation to DCR activities and identifier(s).
+
+**Example Usage**:
+```javascript
+const { readModelFunctionsParams } = require('./config');
+
+// Reading model function parameters from the default config file
+const params = readModelFunctionsParams('MyContract', 'Model123');
+
+// Reading model function parameters from a specific config file
+const customParams = readModelFunctionsParams('MyContract', 'Model123', 'custom_config.yml');
+```
+
+### DCR Information Library
+Source code: [lib/dcr/info](https://github.com/mojtaba-eshghie/HighGuard/blob/main/lib/dcr/info.js)
+
+The DCR Information Library provides functions to fetch and process information from DCR models using specified DCR graph IDs. These functions handle roles, activities, simulations, and other related data, facilitating interaction with the DCR repository.
+
+#### getRoles
+
+Fetches and returns roles of a DCR model from a specified DCR graph ID.
+
+- **Parameters**:
+  - `dcrID` (String): The ID of the DCR graph.
+- **Returns**:
+  - `Promise<Array<String>>`: A promise that resolves to an array of role names.
+
+**Example Usage**:
+```javascript
+const { getRoles } = require('@lib/dcr/info');
+
+getRoles('dcrGraphId')
+  .then(roles => console.log(roles))
+  .catch(error => console.error(error));
+```
+
+#### getActivities
+
+Fetches and returns all activities of a DCR model from a specified DCR graph ID.
+
+- **Parameters**:
+  - `dcrID` (String): The ID of the DCR graph.
+- **Returns**:
+  - `Promise<Array<String>>`: A promise that resolves to an array of activity IDs.
+
+**Example Usage**:
+```javascript
+const { getActivities } = require('@lib/dcr/info');
+
+getActivities('dcrGraphId')
+  .then(activities => console.log(activities))
+  .catch(error => console.error(error));
+```
+
+#### getSimulationXML
+
+Fetches and returns the XML representation of a simulation from specified DCR graph and simulation IDs.
+
+- **Parameters**:
+  - `dcrID` (String): The ID of the DCR graph.
+  - `simID` (String): The ID of the simulation.
+- **Returns**:
+  - `Promise<String>`: A promise that resolves to the XML representation of the simulation.
+
+**Example Usage**:
+```javascript
+const { getSimulationXML } = require('@lib/dcr/info');
+
+getSimulationXML('dcrGraphId', 'simulationId')
+  .then(xml => console.log(xml))
+  .catch(error => console.error(error));
+```
+
+#### getSimulations
+
+Fetches and returns all simulations in XML format from a specified DCR graph ID.
+
+- **Parameters**:
+  - `dcrID` (String): The ID of the DCR graph.
+- **Returns**:
+  - `Promise<String>`: A promise that resolves to the XML representation of all simulations.
+
+**Example Usage**:
+```javascript
+const { getSimulations } = require('@lib/dcr/info');
+
+getSimulations('dcrGraphId')
+  .then(xml => console.log(xml))
+  .catch(error => console.error(error));
+```
+
+#### getLastSimulationId
+
+Fetches all simulations and returns the ID of the last simulation from a specified DCR graph ID.
+
+- **Parameters**:
+  - `dcrID` (String): The ID of the DCR graph.
+- **Returns**:
+  - `Promise<String>`: A promise that resolves to the ID of the last simulation.
+
+**Example Usage**:
+```javascript
+const { getLastSimulationId } = require('@lib/dcr/info');
+
+getLastSimulationId('dcrGraphId')
+  .then(lastSimId => console.log(lastSimId))
+  .catch(error => console.error(error));
+```
+
+#### getPendingActivities
+
+Fetches and returns pending activities and their deadlines from a specified DCR graph ID and simulation ID.
+
+- **Parameters**:
+  - `modelID` (String): The ID of the DCR model.
+  - `simID` (String): The ID of the simulation.
+- **Returns**:
+  - `Promise<Array<Object>>`: A promise that resolves to an array of pending activities with their deadlines.
+
+**Example Usage**:
+```javascript
+const { getPendingActivities } = require('@lib/dcr/info');
+
+getPendingActivities('modelId', 'simulationId')
+  .then(pendingActivities => console.log(pendingActivities))
+  .catch(error => console.error(error));
+```
