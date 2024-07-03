@@ -230,3 +230,29 @@ executor.executeActivity('dcrGraphId', 'simulationId', 'activityId', 'value', 't
   .catch(error => console.error(error));
 ```
 
+
+## Logging Library
+Source code: [lib/logging/logger.js](https://github.com/mojtaba-eshghie/HighGuard/blob/main/lib/logging/logger.js)
+
+The Logging Library provides a utility for logging messages with different levels of severity. It uses the `winston` logging library and adds colorized console output and file logging.
+
+### getLogger
+
+Creates a logger instance for a specified module, with both console and file transports.
+
+- **Parameters**:
+  - `moduleName` (String): The name of the module for which the logger is being created. This name is used to name the log file.
+- **Returns**:
+  - `Logger`: A `winston` logger instance configured for the specified module.
+
+**Example Usage**:
+```javascript
+const getLogger = require('@lib/logging/logger').getLogger;
+const myLogger = getLogger('MyModule');
+
+myLogger.info('This is an info message');
+myLogger.error('This is an error message');
+myLogger.debug('This is a debug message');
+```
+
+
