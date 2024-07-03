@@ -1,3 +1,17 @@
+## Table of Contents
+
+| **Library**                  | **Functions/Classes**                                                                                                        |
+|------------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| **Configuration Library**    | [readCIConfig](#readciconfig), [readCIConfigWithPath](#readciconfigwithpath), [readModelFunctionsParams](#readmodelfunctionsparams) |
+| **DCR Information Library**  | [getRoles](#getroles), [getActivities](#getactivities), [getSimulationXML](#getsimulationxml), [getSimulations](#getsimulations), [getLastSimulationId](#getlastsimulationid), [getPendingActivities](#getpendingactivities) |
+| **DCR Execution Library**    | [DCRExecutor](#dcrexecutor): [makeSimulation](#makesimulation), [executeActivity](#executeactivity)                          |
+| **Logging Library**          | [getLogger](#getlogger)                                                                                                      |
+| **Monitor Translation Library** | [DCRTranslator](#dcrtranslator): [Constructor](#constructor), [getDCRFromTX](#getdcrfromtx), [convertToISO8601](#converttoiso8601)    |
+| **Monitor Watchpost Library** | [ContractWatcher](#contractwatcher): [Constructor](#constructor-1), [startWatching](#startwatching)                          |
+| **OS Process Library**       | [terminateProcessesByName](#terminateprocessesbyname), [terminateProcessByPid](#terminateprocessbypid), [sleep](#sleep)       |
+| **OS Network Library**       | [findFreePorts](#findfreeports)                                                                                              |
+| **Web3 Storage Library**     | [getFunctionNameParams](#getfunctionnameparams), [getContractStorageVariableValue](#getcontractstoragevariablevalue)           |
+| **Web3 Deployment Library**  | [extractSolcVersion](#extractsolcversion), [getSolcVersions](#getsolcversions), [findImports](#findimports), [compileWithVersion](#compilewithversion), [requireFromString](#requirefromstring), [deployContract](#deploycontract), [getContractABI](#getcontractabi), [retrieveConstructorParameters](#retrieveconstructorparameters), [createLoggerWeb3](#createloggerweb3), [safeStringify](#safestringify) |
 ## Configuration Library
 
 Source code: [lib/config](https://github.com/mojtaba-eshghie/HighGuard/blob/main/lib/config/index.js)
