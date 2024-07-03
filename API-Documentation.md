@@ -63,7 +63,7 @@ const params = readModelFunctionsParams('MyContract', 'Model123');
 const customParams = readModelFunctionsParams('MyContract', 'Model123', 'custom_config.yml');
 ```
 
-### DCR Information Library
+## DCR Information Library
 Source code: [lib/dcr/info](https://github.com/mojtaba-eshghie/HighGuard/blob/main/lib/dcr/info.js)
 
 The DCR Information Library provides functions to fetch and process information from DCR models using specified DCR graph IDs. These functions handle roles, activities, simulations, and other related data, facilitating interaction with the DCR repository.
@@ -177,3 +177,56 @@ getPendingActivities('modelId', 'simulationId')
   .then(pendingActivities => console.log(pendingActivities))
   .catch(error => console.error(error));
 ```
+
+
+
+## DCR Execution Library
+Source code: [lib/dcr/exec](https://github.com/mojtaba-eshghie/HighGuard/blob/main/lib/dcr/exec.js)
+
+The DCR Execution Library provides functionality to execute activities within DCR models and manage simulations. It uses various utility libraries for authentication, logging, and HTTP requests.
+
+### Class: DCRExecutor
+
+#### makeSimulation
+
+Creates a new simulation for a specified DCR graph ID.
+
+- **Parameters**:
+  - `dcrId` (String): The ID of the DCR graph.
+- **Returns**:
+  - `Promise<Object>`: A promise that resolves to the response object of the simulation creation request.
+
+**Example Usage**:
+```javascript
+const DCRExecutor = require('@lib/dcr/exec');
+const executor = new DCRExecutor();
+
+executor.makeSimulation('dcrGraphId')
+  .then(response => console.log(response))
+  .catch(error => console.error(error));
+```
+
+#### executeActivity
+
+Executes a specified activity in a simulation of a DCR graph.
+
+- **Parameters**:
+  - `dcrId` (String): The ID of the DCR graph.
+  - `simId` (String): The ID of the simulation.
+  - `activityId` (String): The ID of the activity to execute.
+  - `activityValue` (String, optional): The value to pass to the activity.
+  - `activityType` (String, optional): The type of the activity value.
+  - `dcrRole` (String, optional): The role in the DCR model (not currently utilized).
+- **Returns**:
+  - `Promise<Object>`: A promise that resolves to an object containing the activity ID, execution time, and violation status.
+
+**Example Usage**:
+```javascript
+const DCRExecutor = require('@lib/dcr/exec');
+const executor = new DCRExecutor();
+
+executor.executeActivity('dcrGraphId', 'simulationId', 'activityId', 'value', 'type')
+  .then(result => console.log(result))
+  .catch(error => console.error(error));
+```
+
