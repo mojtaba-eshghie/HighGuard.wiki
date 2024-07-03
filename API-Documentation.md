@@ -256,3 +256,67 @@ myLogger.debug('This is a debug message');
 ```
 
 
+
+
+## Monitor Translation Library
+Source code: [lib/monitor/translate](https://github.com/mojtaba-eshghie/HighGuard/blob/main/lib/monitor/translate.js)
+
+The Monitor Translation Library provides functionality for translating Ethereum transactions into DCR (Dynamic Condition Response) events based on smart contract ABIs and model function parameters.
+
+### Class: DCRTranslator
+
+#### Constructor
+
+Initializes the `DCRTranslator` class with the provided contract ABI, model function parameters, and web3 instance.
+
+- **Parameters**:
+  - `contractABI` (Array): The ABI of the smart contract.
+  - `modelFunctionParams` (Object): The model function parameters.
+  - `web3` (Object): An instance of Web3.
+
+**Example Usage**:
+```javascript
+const Web3 = require('web3');
+const DCRTranslator = require('@lib/monitor/translate');
+const contractABI = [...]; // your contract ABI here
+const modelFunctionParams = {...}; // your model function parameters here
+const web3 = new Web3('http://localhost:8545');
+
+const translator = new DCRTranslator(contractABI, modelFunctionParams, web3);
+```
+
+#### getDCRFromTX
+
+Translates an Ethereum transaction into DCR events based on the contract ABI and model function parameters.
+
+- **Parameters**:
+  - `tx` (Object): The Ethereum transaction object.
+  - `activities` (Array): An array of activity names.
+- **Returns**:
+  - `Array<Object>`: An array of DCR events or `null` if no events are found.
+
+**Example Usage**:
+```javascript
+const tx = ... // the retrieved transaction from EVM
+const activities = ... // list of activities
+
+const dcrEvents = translator.getDCRFromTX(tx, activities);
+console.log(dcrEvents);
+```
+
+#### convertToISO8601
+
+Converts a value and unit into an ISO 8601 duration string.
+
+- **Parameters**:
+  - `value` (Number): The duration value.
+  - `unit` (String): The unit of time ('hours', 'minutes', 'seconds').
+- **Returns**:
+  - `String`: The ISO 8601 duration string.
+
+**Example Usage**:
+```javascript
+const duration = translator.convertToISO8601(2, 'hours');
+console.log(duration); // Outputs: 'PT2H'
+```
+
