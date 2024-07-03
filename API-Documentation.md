@@ -320,3 +320,48 @@ const duration = translator.convertToISO8601(2, 'hours');
 console.log(duration); // Outputs: 'PT2H'
 ```
 
+## Monitor Watchpost Library
+Source code: [lib/monitor/watchpost](https://github.com/mojtaba-eshghie/HighGuard/blob/main/lib/monitor/watchpost.js)
+
+The Monitor Watchpost Library provides functionality to monitor Ethereum smart contracts for new transactions by subscribing to new block headers.
+
+### Class: ContractWatcher
+
+#### Constructor
+
+Initializes the `ContractWatcher` class with the provided web3 instance, contract address, contract identifier, and contract ABI.
+
+- **Parameters**:
+  - `web3` (Object): An instance of Web3.
+  - `contractAddress` (String): The address of the smart contract.
+  - `contractIdentifier` (String): An identifier for the smart contract.
+  - `contractABI` (Array): The ABI of the smart contract.
+
+**Example Usage**:
+```javascript
+const Web3 = require('web3');
+const ContractWatcher = require('@lib/monitor/watchpost');
+const web3 = ... // web3 object
+const contractAddress = '0xYourContractAddress';
+const contractABI = [...]; // your contract ABI here
+
+const watcher = new ContractWatcher(web3, contractAddress, 'YourContractIdentifier', contractABI);
+```
+
+#### startWatching
+
+Starts monitoring the smart contract for new transactions by subscribing to new block headers.
+
+**Example Usage**:
+```javascript
+watcher.on('newTransaction', (tx) => {
+  console.log('New transaction:', tx);
+});
+
+watcher.on('error', (error) => {
+  console.error('Error:', error);
+});
+
+watcher.startWatching();
+```
+
