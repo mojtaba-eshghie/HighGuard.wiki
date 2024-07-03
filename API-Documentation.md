@@ -500,3 +500,188 @@ getContractStorageVariableValue(contract, contractAddress, variableIdentifier)
   .then(value => console.log('Variable value:', value))
   .catch(error => console.error(error));
 ```
+
+## Web3 Deployment Library
+Source code: [lib/web3/deploy](https://github.com/mojtaba-eshghie/HighGuard/blob/main/lib/web3/deploy.js)
+
+The Web3 Deployment Library provides a suite of functions for compiling, deploying, and interacting with Ethereum smart contracts using Web3.
+
+### extractSolcVersion
+
+Extracts the Solidity compiler version from the provided source code.
+
+- **Parameters**:
+  - `source` (string): The Solidity source code.
+- **Returns**:
+  - `string`: The extracted Solidity compiler version.
+- **Example Usage**:
+```javascript
+const { extractSolcVersion } = require('@lib/web3/deploy');
+const source = 'pragma solidity ^0.8.0;';
+const version = extractSolcVersion(source);
+console.log(version); // Outputs: '0.8.0'
+```
+
+### getSolcVersions
+
+Fetches the available Solidity compiler versions from the official repository.
+
+- **Returns**:
+  - `Promise<Object>`: An object containing the available Solidity compiler versions.
+- **Example Usage**:
+```javascript
+const { getSolcVersions } = require('@lib/web3/deploy');
+getSolcVersions().then(versions => console.log(versions));
+```
+
+### findImports
+
+Callback function to resolve imports when compiling.
+
+- **Parameters**:
+  - `importPath` (string): The import path specified in the Solidity smart contract.
+- **Returns**:
+  - `string`: A string containing the source code of the imported Solidity smart contract.
+- **Example Usage**:
+```javascript
+const { findImports } = require('@lib/web3/deploy');
+const source = findImports('openzeppelin/contracts/token/ERC20/ERC20.sol');
+console.log(source);
+```
+
+### compileWithVersion
+
+Compiles a Solidity contract with a specified version.
+
+- **Parameters**:
+  - `source` (string): The Solidity source code.
+  - `contractFileName` (string): The name of the contract file.
+  - `contractIdentifier` (string): The identifier of the contract.
+  - `version` (string): The version of the Solidity compiler.
+- **Returns**:
+  - `Promise<Object>`: The compiled contract's ABI and bytecode.
+- **Example Usage**:
+```javascript
+const { compileWithVersion } = require('@lib/web3/deploy');
+const source = '...'; // Solidity source code
+const contractFileName = 'MyContract.sol';
+const contractIdentifier = 'MyContract';
+const version = '0.8.0';
+compileWithVersion(source, contractFileName, contractIdentifier, version)
+  .then(compiled => console.log(compiled));
+```
+
+### requireFromString
+
+Requires a module from a string source.
+
+- **Parameters**:
+  - `src` (string): The module source code as a string.
+  - `filename` (string, optional): The filename for the module.
+- **Returns**:
+  - `Object`: The exported module object.
+- **Example Usage**:
+```javascript
+const { requireFromString } = require('@lib/web3/deploy');
+const moduleSrc = 'module.exports = { test: () => "hello" };';
+const myModule = requireFromString(moduleSrc);
+console.log(myModule.test()); // Outputs: 'hello'
+```
+
+### deployContract
+
+Deploys a contract to the Ethereum network.
+
+- **Parameters**:
+  - `web3` (Object): The Web3 instance.
+  - `abi` (Array): The ABI of the contract.
+  - `bytecode` (string): The bytecode of the contract.
+  - `envInfo` (Object): Environment information including accounts.
+  - `constructorParameters` (Array): The parameters for the contract's constructor.
+- **Returns**:
+  - `Promise<Object>`: The deployed contract instance.
+- **Example Usage**:
+```javascript
+const { deployContract } = require('@lib/web3/deploy');
+const web3 = new Web3('http://localhost:8545');
+const abi = [ ... ]; // Contract ABI
+const bytecode = '0x...'; // Contract bytecode
+const envInfo = { accounts: ['0x...'] };
+const constructorParameters = [ ... ];
+deployContract(web3, abi, bytecode, envInfo, constructorParameters)
+  .then(contract => console.log('Contract deployed at:', contract.options.address));
+```
+
+### getContractABI
+
+Generates the ABI (Application Binary Interface) for a given smart contract.
+
+- **Parameters**:
+  - `contractSource` (string): The Solidity source code of the contract.
+  - `contractFileName` (string): The name of the smart contract file.
+  - `contractIdentifier` (string): The identifier of the contract.
+- **Returns**:
+  - `Promise<Object>`: The ABI of the specified smart contract.
+- **Example Usage**:
+```javascript
+const { getContractABI } = require('@lib/web3/deploy');
+const contractSource = '...'; // Solidity source code
+const contractFileName = 'MyContract.sol';
+const contractIdentifier = 'MyContract';
+getContractABI(contractSource, contractFileName, contractIdentifier)
+  .then(abi => console.log('Contract ABI:', abi));
+```
+
+### retrieveConstructorParameters
+
+Retrieves the constructor parameters for a contract.
+
+- **Parameters**:
+  - `constructorParamSpecs` (Array): Specifications for the constructor parameters.
+  - `web3` (Object): The Web3 instance.
+  - `envInfo` (Object): Environment information including accounts.
+- **Returns**:
+  - `Promise<Array>`: The parameters for the contract's constructor.
+- **Example Usage**:
+```javascript
+const { retrieveConstructorParameters } = require('@lib/web3/deploy');
+const constructorParamSpecs = [ ... ];
+const web3 = new Web3('http://localhost:8545');
+const envInfo = { accounts: ['0x...'] };
+retrieveConstructorParameters(constructorParamSpecs, web3, envInfo)
+  .then(params => console.log('Constructor Parameters:', params));
+```
+
+### createLoggerWeb3
+
+Creates a logger for Web3 interactions.
+
+- **Parameters**:
+  - `web3` (Object): The Web3 instance.
+- **Returns**:
+  - `Object`: A proxied Web3 instance with logging.
+- **Example Usage**:
+```javascript
+const { createLoggerWeb3 } = require('@lib/web3/deploy');
+const web3 = new Web3('http://localhost:8545');
+const loggerWeb3 = createLoggerWeb3(web3);
+loggerWeb3.eth.getAccounts()
+  .then(accounts => console.log('Accounts:', accounts));
+```
+
+### safeStringify
+
+Safely stringifies an object to avoid circular references.
+
+- **Parameters**:
+  - `obj` (Object): The object to stringify.
+- **Returns**:
+  - `string`: The stringified object.
+- **Example Usage**:
+```javascript
+const { safeStringify } = require('@lib/web3/deploy');
+const obj = { a: 1, b: 2 };
+const str = safeStringify(obj);
+console.log(str); // Outputs: '{"a":1,"b":2}'
+```
+
